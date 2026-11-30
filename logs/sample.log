@@ -1,0 +1,22 @@
+# BANKFLOW / Multi-Threaded Banking System — Sample Logs
+#
+# The benchmark summary below is copied from the 10-worker run shared
+# during development. The transaction-level entries are illustrative
+# examples of the structured logging format; they are not claimed to be
+# captured production records.
+
+2026-11-28T11:29:12.163+05:30 INFO  [com.kashish.bank.benchmark.BenchmarkRunner.main()] c.k.bank.benchmark.BenchmarkRunner - benchmark workers=10 total=50000 successful=50000 failed=0 elapsedSeconds=34.6461401 TPS=1443.162206689801 failureReasons={}
+
+# Illustrative transaction-level log format:
+2026-11-28T11:30:01.125+05:30 INFO  [pool-1-thread-1] c.k.bank.service.TransactionProcessor - timestamp=2026-11-28 11:30:01.125 transactionId=TXN-SAMPLE-001 account=ACC1001 transactionType=DEPOSIT amount=1500.00 status=SUCCESS
+2026-11-28T11:30:01.238+05:30 INFO  [pool-1-thread-2] c.k.bank.service.TransactionProcessor - timestamp=2026-11-28 11:30:01.238 transactionId=TXN-SAMPLE-002 account=ACC1002 transactionType=WITHDRAWAL amount=500.00 status=SUCCESS
+2026-11-28T11:30:01.412+05:30 WARN  [pool-1-thread-3] c.k.bank.service.TransactionProcessor - timestamp=2026-11-28 11:30:01.412 transactionId=TXN-SAMPLE-003 account=ACC1003 transactionType=WITHDRAWAL amount=999999.00 status=FAILED failureReason=INSUFFICIENT_BALANCE
+
+# Illustrative application startup record:
+2026-11-28T11:28:45.000+05:30 INFO  [main] c.k.bank.BankingApplication - BANKFLOW application startup initiated
+
+# Benchmark results shared during development:
+# workers=1  total=50000 successful=50000 failed=0 TPS=191.99
+# workers=5  total=50000 successful=50000 failed=0 TPS=881.25
+# workers=10 total=50000 successful=50000 failed=0 TPS=1443.162206689801
+# workers=20 total=50000 successful=50000 failed=0 TPS=2015.44
