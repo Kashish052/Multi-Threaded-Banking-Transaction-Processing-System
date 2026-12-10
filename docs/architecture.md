@@ -3,13 +3,18 @@
 
 ```mermaid
 flowchart LR
-    subgraph CLIENT["Client Layer"]
-        API["REST API<br/>Controllers"]
-        CLI["Benchmark CLI<br/>Main.java"]
+    subgraph FRONTEND["Frontend Layer — React"]
+        UI["React UI<br/>Dashboard & Pages"]
+        AUTH["Authentication<br/>& Protected Routes"]
+        AXIOS["Axios API Client"]
+    end
+
+    subgraph CLIENT["Backend API Layer — Spring Boot"]
+        API["REST Controllers<br/>Transaction & Dashboard"]
+        MODEL["Request / Result<br/>Models"]
     end
 
     subgraph APPLICATION["Application Layer"]
-        MODEL["Request / Result<br/>Models"]
         EXEC["Bounded<br/>TransactionExecutor"]
         PROCESSOR["TransactionProcessor"]
         VALIDATION["Input Validation<br/>& Business Rules"]
@@ -29,13 +34,16 @@ flowchart LR
     end
 
     subgraph SUPPORT["Supporting Components"]
+        CLI["Benchmark CLI"]
         LOG["Structured Logging"]
         EXCEPTION["Exception Handling"]
-        REPORT["Reporting Queries"]
+        REPORT["SQL Reporting Queries"]
     end
 
+    UI --> AUTH
+    AUTH --> AXIOS
+    AXIOS <-->|"HTTP / JSON"| API
     API --> MODEL
-    CLI --> MODEL
     MODEL --> EXEC
     EXEC --> PROCESSOR
     PROCESSOR --> VALIDATION
@@ -48,21 +56,24 @@ flowchart LR
     JDBC <--> AUDIT
     JDBC <--> FAILURE
 
+    CLI --> EXEC
     PROCESSOR --> LOG
     PROCESSOR --> EXCEPTION
     DATABASE --> REPORT
 
-    classDef client fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef application fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef support fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px
+    classDef api fill:#e0e7ff,stroke:#4f46e5,color:#312e81,stroke-width:1.5px
+    classDef application fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:1.5px
+    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px
+    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:1.5px
+    classDef support fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px
 
-    class API,CLI client
-    class MODEL,EXEC,PROCESSOR,VALIDATION application
+    class UI,AUTH,AXIOS frontend
+    class API,MODEL api
+    class EXEC,PROCESSOR,VALIDATION application
     class DB_CONFIG,JDBC data
     class CUSTOMER,ACCOUNT,TRANSACTION,AUDIT,FAILURE database
-    class LOG,EXCEPTION,REPORT support
+    class CLI,LOG,EXCEPTION,REPORT support
 ```
 
-The application is organized into client, application, data access, and database layers. REST controllers and benchmark tooling submit requests to the bounded transaction executor, which delegates processing to the transaction processor. Database operations are handled through JDBC with HikariCP connection pooling. MySQL maintains durable account balances, transaction records, audit history, and failure records. Structured logging, exception handling, and reporting queries provide supporting functionality.
+The system follows a layered architecture. The React frontend provides the banking dashboard, authentication, and transaction interfaces. It communicates with Spring Boot REST APIs through Axios using HTTP/JSON. The backend processes requests through a bounded transaction executor and transaction processor, with JDBC and HikariCP managing database access. MySQL stores customer, account, transaction, audit, and failure records. Benchmark tooling, structured logging, exception handling, and SQL reporting support performance testing and monitoring.
