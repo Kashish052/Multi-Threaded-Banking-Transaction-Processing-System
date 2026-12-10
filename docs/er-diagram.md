@@ -1,4 +1,7 @@
 
+# Entity Relationship Diagram
+
+```mermaid
 flowchart LR
     C["CUSTOMER<br/>customer_id (PK)<br/>full_name<br/>email"]
 
@@ -27,5 +30,6 @@ flowchart LR
     class T transaction
     class TA audit
     class FT failed
+```
 
 `FAILED_TRANSACTION` intentionally retains failure details independently of the rolled-back monetary transaction. It is linked by the submitted transaction identifier rather than a foreign key so failures can also be recorded when an account identifier is invalid.
