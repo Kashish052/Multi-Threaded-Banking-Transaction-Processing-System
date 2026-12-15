@@ -1,0 +1,232 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-main: #F7F8FA;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #17243A;
+  --bg-sidebar-hover: #263650;
+
+  --primary: #263F60;
+  --primary-light: #8296B2;
+  --accent: #A8B1BE;
+
+  --text-primary: #202938;
+  --text-secondary: #788395;
+  --text-muted: #A5ADBA;
+
+  --border: #E9EDF2;
+  --success: #3D9878;
+  --danger: #D66C75;
+  --warning: #D4A65D;
+
+  --shadow-card: 0 4px 20px rgba(29, 45, 67, 0.045);
+  --shadow-hover: 0 12px 30px rgba(29, 45, 67, 0.09);
+
+  --radius-card: 16px;
+  --radius-button: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.6px;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input, select, textarea {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(130, 150, 178, 0.13);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #DCE5F0;
+  color: var(--primary);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9D0D9;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Main application layout */
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--bg-main);
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+  color: #FFFFFF;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar a,
+.sidebar button {
+  color: #B7C1D0;
+  transition: all 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar button:hover,
+.sidebar .active {
+  color: #FFFFFF;
+  background: var(--bg-sidebar-hover);
+}
+
+.main-content {
+  background: var(--bg-main);
+  min-height: 100vh;
+}
+
+/* Cards */
+
+.dashboard-card,
+.stat-card,
+.content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover,
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Buttons */
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-button);
+  padding: 11px 18px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #344F73;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  padding: 11px 18px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: #F0F3F7;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #F8F9FB;
+}
+
+th {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 15px 18px;
+  text-align: left;
+}
+
+td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #FAFBFD;
+}
+
+/* Status labels */
+
+.status-success {
+  color: var(--success);
+  background: #EAF5F0;
+}
+
+.status-failed {
+  color: var(--danger);
+  background: #FBEDEF;
+}
+
+.status-pending {
+  color: var(--warning);
+  background: #FBF4E8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 18px !important;
+  }
+
+  .dashboard-card,
+  .stat-card,
+  .content-card {
+    border-radius: 13px;
+  }
+}
