@@ -1,12 +1,14 @@
+
+```mermaid
 flowchart LR
-    subgraph FRONTEND["1. FRONTEND — REACT"]
+    subgraph FRONTEND["1. FRONTEND - REACT"]
         direction TB
         UI["React UI - Dashboard & Pages"]
         AUTH["Authentication - Protected Routes"]
         UI --> AUTH
     end
 
-    subgraph API_LAYER["2. BACKEND API — SPRING BOOT"]
+    subgraph API_LAYER["2. BACKEND API - SPRING BOOT"]
         direction TB
         API["REST Controllers - Transaction & Dashboard"]
         MODEL["Request / Result Models"]
@@ -28,7 +30,7 @@ flowchart LR
         CONFIG --> JDBC
     end
 
-    subgraph DATABASE["5. DATABASE — MYSQL"]
+    subgraph DATABASE["5. DATABASE - MYSQL"]
         direction TB
         CUSTOMER[("Customer")]
         ACCOUNT[("Account")]
@@ -73,3 +75,4 @@ flowchart LR
     class CONFIG,JDBC data
     class CUSTOMER,ACCOUNT,TRANSACTION,AUDIT,FAILURE database
     class CLI,LOG,EXCEPTION,REPORT support
+```
