@@ -1,30 +1,30 @@
 flowchart LR
     subgraph FRONTEND["1. FRONTEND — REACT"]
         direction TB
-        UI["React UI<br/>Dashboard & Pages"]
-        AUTH["Authentication<br/>Protected Routes"]
+        UI["React UI - Dashboard & Pages"]
+        AUTH["Authentication - Protected Routes"]
         UI --> AUTH
     end
 
     subgraph API_LAYER["2. BACKEND API — SPRING BOOT"]
         direction TB
-        API["REST Controllers<br/>Transaction & Dashboard"]
+        API["REST Controllers - Transaction & Dashboard"]
         MODEL["Request / Result Models"]
         API --> MODEL
     end
 
     subgraph APPLICATION["3. APPLICATION LAYER"]
         direction TB
-        EXEC["Bounded<br/>TransactionExecutor"]
+        EXEC["Bounded TransactionExecutor"]
         PROCESSOR["TransactionProcessor"]
-        VALIDATION["Input Validation<br/>& Business Rules"]
+        VALIDATION["Input Validation & Business Rules"]
         EXEC --> PROCESSOR --> VALIDATION
     end
 
     subgraph DATA["4. DATA ACCESS LAYER"]
         direction TB
-        CONFIG["Database Configuration<br/>HikariCP"]
-        JDBC["JDBC Operations<br/>& Transaction Management"]
+        CONFIG["Database Configuration - HikariCP"]
+        JDBC["JDBC Operations & Transaction Management"]
         CONFIG --> JDBC
     end
 
