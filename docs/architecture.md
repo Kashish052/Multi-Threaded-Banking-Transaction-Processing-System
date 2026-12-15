@@ -1,10 +1,11 @@
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 75, "htmlLabels": true}}}%%
 flowchart LR
     subgraph FRONTEND["1. FRONTEND - REACT"]
         direction TB
-        UI["React UI - Dashboard & Pages"]
-        AUTH["Authentication - Protected Routes"]
+        UI["React UI<br/>Dashboard & Pages"]
+        AUTH["Authentication<br/>Protected Routes"]
         UI --> AUTH
     end
 
@@ -32,7 +33,7 @@ flowchart LR
     subgraph DATA["4. DATA ACCESS LAYER"]
         direction TB
         CONFIG["Database Configuration - HikariCP"]
-        JDBC["JDBC Operations & Transaction Management"]
+        JDBC["JDBC Operations<br/>Transaction Management"]
         CONFIG --> JDBC
     end
 
@@ -67,12 +68,12 @@ flowchart LR
     PROCESSOR --> EXCEPTION
     DATABASE --> REPORT
 
-    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef api fill:#e0e7ff,stroke:#4f46e5,color:#312e81
-    classDef application fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef support fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px,font-size:20px
+    classDef api fill:#e0e7ff,stroke:#4f46e5,color:#312e81,stroke-width:2px,font-size:20px
+    classDef application fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px,font-size:20px
+    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px,font-size:20px
+    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:2px,font-size:20px
+    classDef support fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px,font-size:20px
 
     class UI,AUTH frontend
     class API,MODEL api
