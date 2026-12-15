@@ -1,6 +1,6 @@
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 75, "htmlLabels": true}}}%%
+%%{init: {"themeVariables": {"fontSize": "30px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 75, "htmlLabels": true}}}%%
 flowchart LR
     subgraph FRONTEND["1. FRONTEND - REACT"]
         direction TB
