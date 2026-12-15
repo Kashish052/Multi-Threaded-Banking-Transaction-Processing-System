@@ -8,19 +8,25 @@ flowchart LR
         UI --> AUTH
     end
 
-    subgraph API_LAYER["2. BACKEND API - SPRING BOOT"]
+    subgraph MIDDLE["BACKEND PROCESSING"]
         direction TB
-        API["REST Controllers - Transaction & Dashboard"]
-        MODEL["Request / Result Models"]
-        API --> MODEL
-    end
 
-    subgraph APPLICATION["3. APPLICATION LAYER"]
-        direction TB
-        EXEC["Bounded TransactionExecutor"]
-        PROCESSOR["TransactionProcessor"]
-        VALIDATION["Input Validation & Business Rules"]
-        EXEC --> PROCESSOR --> VALIDATION
+        subgraph API_LAYER["2. BACKEND API - SPRING BOOT"]
+            direction TB
+            API["REST Controllers"]
+            MODEL["Request / Result Models"]
+            API --> MODEL
+        end
+
+        subgraph APPLICATION["3. APPLICATION LAYER"]
+            direction TB
+            EXEC["Bounded TransactionExecutor"]
+            PROCESSOR["TransactionProcessor"]
+            VALIDATION["Input Validation & Business Rules"]
+            EXEC --> PROCESSOR --> VALIDATION
+        end
+
+        MODEL --> EXEC
     end
 
     subgraph DATA["4. DATA ACCESS LAYER"]
@@ -48,7 +54,6 @@ flowchart LR
     end
 
     AUTH <-->|HTTP / JSON| API
-    MODEL --> EXEC
     VALIDATION --> JDBC
 
     JDBC <--> CUSTOMER
